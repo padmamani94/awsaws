@@ -1,8 +1,7 @@
-# AWS Infrastructure Provisioning with Terraform
+                                                             AWS Infrastructure Provisioning with Terraform
+Project Overview
 
-## 📌 Project Overview
-
-This project demonstrates how to provision a basic AWS infrastructure using **Terraform**. It creates a networking environment and launches an EC2 instance using Infrastructure as Code (IaC).
+This project demonstrates how to provision a basic AWS infrastructure using TERRAFORM. It creates a networking environment and launches an EC2 instance using Infrastructure as Code (IaC).
 
 The infrastructure includes:
 
@@ -15,9 +14,7 @@ The infrastructure includes:
 * Security Group (SSH & HTTP)
 * Amazon EC2 Instance
 
----
-
-## 🛠️ Technologies Used
+Technologies Used
 
 * Terraform
 * AWS EC2
@@ -27,11 +24,8 @@ The infrastructure includes:
 * AWS Route Tables
 * Amazon S3 (Terraform Backend)
 
----
+Project Structure
 
-## 📁 Project Structure
-
-```text
 terraform-aws-infrastructure/
 │
 ├── provider.tf      # AWS Provider & S3 Backend Configuration
@@ -39,57 +33,42 @@ terraform-aws-infrastructure/
 ├── security.tf      # Security Group Rules
 ├── ec2.tf           # EC2 Instance Configuration
 └── README.md
-```
 
----
+Infrastructure Created
 
-## 📋 Infrastructure Created
-
-### 1. Provider Configuration
+1. Provider Configuration
 
 * Configures AWS provider
-* Uses **ap-south-1 (Mumbai)** region
+* Uses ap-south-1 (Mumbai) region
 * Stores Terraform state in an S3 bucket
 
----
-
-### 2. VPC
+2. VPC
 
 Creates a custom VPC with:
 
-* CIDR Block: `10.0.0.0/16`
+CIDR Block: 10.0.0.0/16
 
----
-
-### 3. Public Subnet
+3. Public Subnet
 
 Creates a public subnet:
 
-* CIDR Block: `10.0.1.0/24`
-* Auto assigns public IP
+CIDR Block: 10.0.1.0/24
+Auto assigns public IP
 
----
-
-### 4. Internet Gateway
+4. Internet Gateway
 
 Attaches an Internet Gateway to the VPC to enable internet connectivity.
 
----
-
-### 5. Route Table
+5. Route Table
 
 Creates a public route table with:
 
-```
 Destination : 0.0.0.0/0
 Target      : Internet Gateway
-```
 
 Associates the route table with the public subnet.
 
----
-
-### 6. Security Group
+6. Security Group
 
 Allows:
 
@@ -100,9 +79,7 @@ Allows:
 
 Outbound traffic is allowed to all destinations.
 
----
-
-### 7. EC2 Instance
+7. EC2 Instance
 
 Launches:
 
@@ -112,55 +89,21 @@ Launches:
 * Attached Security Group
 * SSH Key Pair
 
----
+Deployment Steps:
 
-## 🚀 Deployment Steps
+Initialize Terraform                    terraform init
 
-### Initialize Terraform
+Validate Configuration                  terraform validate
 
-```bash
-terraform init
-```
+Preview Infrastructure                  terraform plan
 
-### Validate Configuration
+Create Infrastructure                   terraform apply
 
-```bash
-terraform validate
-```
+Destroy Infrastructure
 
-### Preview Infrastructure
+To remove all AWS resources             terraform destroy
 
-```bash
-terraform plan
-```
-
-### Create Infrastructure
-
-```bash
-terraform apply
-```
-
-Type:
-
-```text
-yes
-```
-
-when prompted.
-
----
-
-## 🗑️ Destroy Infrastructure
-
-To remove all AWS resources:
-
-```bash
-terraform destroy
-```
-
----
-
-## 📌 Prerequisites
+Prerequisites
 
 Before running this project, ensure you have:
 
@@ -171,52 +114,37 @@ Before running this project, ensure you have:
 * Existing EC2 Key Pair
 * S3 Bucket for Terraform backend
 
----
-
-## ⚙️ Configuration
+Configuration
 
 Update the following before deployment:
 
-### Region
+Region
 
-```terraform
+terraform
 region = "ap-south-1"
-```
 
-### S3 Backend
+S3 Backend
 
 Replace with your own bucket name if necessary.
-
-```terraform
 bucket = "your-terraform-state-bucket"
-```
 
-### EC2 Key Pair
+EC2 Key Pair
 
 Replace:
-
-```terraform
 key_name = "your-key-name"
-```
 
 with your existing AWS key pair.
 
----
+Terraform Commands
 
-## 📚 Terraform Commands
-
-```bash
 terraform init
 terraform fmt
 terraform validate
 terraform plan
 terraform apply
 terraform destroy
-```
 
----
-
-## 📖 Learning Outcomes
+Learning Outcomes
 
 This project demonstrates:
 
@@ -228,25 +156,10 @@ This project demonstrates:
 * Route Table Configuration
 * Terraform Resource Dependencies
 
----
+Author
 
-## 👨‍💻 Author
-
-**Padmavathi Mani**
+Padmavathi M
 
 AWS DevOps Engineer
 
----
 
-## ⭐ Future Enhancements
-
-* Private Subnet
-* NAT Gateway
-* Application Load Balancer
-* Auto Scaling Group
-* RDS Database
-* IAM Roles
-* CloudWatch Monitoring
-* Route53
-* ACM SSL Certificates
-* CI/CD Pipeline using GitHub Actions or Jenkins
